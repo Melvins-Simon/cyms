@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In || CYMS</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+      }
+
+      /* ── Left panel — exactly 50% ── */
+      .left-panel {
+        width: 50%;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 72px;
+        background:
+          radial-gradient(
+            ellipse 80% 70% at 20% 30%,
+            rgba(103, 213, 94, 0.1) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 60% at 80% 80%,
+            rgba(1, 179, 247, 0.08) 0%,
+            transparent 60%
+          ),
+          linear-gradient(160deg, #080e14 0%, #0d1821 100%);
+        border-right: 1px solid var(--color-border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 44px 44px;
+      }
+
+      .left-logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 1;
+      }
+      .left-logo svg {
+        width: 46px;
+        height: 46px;
+      }
+      .left-logo-text .brand {
+        font-family: var(--font-realce);
+        font-size: 20px;
+        font-weight: 900;
+        display: block;
+      }
+      .left-logo-text .sub {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .left-headline {
+        position: relative;
+        z-index: 1;
+      }
+      .left-headline h1 {
+        font-family: var(--font-realce);
+        font-size: clamp(32px, 3.5vw, 52px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin-bottom: 16px;
+      }
+      .left-headline p {
+        font-size: 14px;
+        color: var(--color-text-muted);
+        line-height: 1.75;
+        max-width: 360px;
+        margin-bottom: 44px;
+      }
+
+      .left-features {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: relative;
+        z-index: 1;
+      }
+      .left-feature {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .left-feature-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        background: rgba(103, 213, 94, 0.07);
+        border: 1px solid rgba(103, 213, 94, 0.14);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-primary);
+      }
+      .left-feature-icon i {
+        width: 16px;
+        height: 16px;
+      }
+      .left-feature-text .title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .left-feature-text .desc {
+        font-size: 12px;
+        color: var(--color-text-muted);
+      }
+
+      /* ── Right panel — exactly 50% ── */
+      .right-panel {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 48px 32px;
+        overflow-y: auto;
+      }
+
+      .right-inner {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .form-header {
+        margin-bottom: 36px;
+      }
+      .form-header h2 {
+        font-family: var(--font-realce);
+        font-size: 32px;
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+      .form-header p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+      }
+
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .auth-form .btn-primary {
+        width: 100%;
+        padding: 13px;
+        font-size: 14px;
+        border-radius: 12px;
+        margin-top: 4px;
+      }
+
+      .form-footer {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--color-text-muted);
+      }
+      .form-footer a {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+      .form-footer a:hover {
+        opacity: 0.8;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px 0;
+        color: var(--color-text-dim);
+        font-size: 12px;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--color-border);
+      }
+
+      .error-msg {
+        background: rgba(239, 68, 68, 0.07);
+        border: 1px solid rgba(239, 68, 68, 0.22);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 13px;
+        color: var(--color-error);
+        display: none;
+      }
+      .error-msg.visible {
+        display: block;
+      }
+
+      /* input icon wrapper */
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: var(--color-text-dim);
+        pointer-events: none;
+      }
+      .input-wrap .form-input {
+        padding-left: 40px;
+      }
+
+      @media (max-width: 768px) {
+        html,
+        body {
+          overflow: auto;
+        }
+        body {
+          flex-direction: column;
+        }
+        .left-panel,
+        .right-panel {
+          width: 100%;
+          padding: 36px 24px;
+        }
+        .left-panel {
+          border-right: none;
+          border-bottom: 1px solid var(--color-border);
+        }
+        .left-features {
+          display: none;
+        }
+        .left-headline p {
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Left panel -->
+    <div class="left-panel">
+      <div class="bg-grid"></div>
+
+      <div class="left-logo">
+        <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient
+              id="lg"
+              x1="0"
+              y1="0"
+              x2="46"
+              y2="46"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#67D55E" />
+              <stop offset="100%" stop-color="#01B3F7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M23 2L42 12.5V33.5L23 44L4 33.5V12.5L23 2Z"
+            fill="url(#lg)"
+            opacity="0.1"
+          />
+          <path
+            d="M23 2L42 12.5V33.5L23 44L4 33.5V12.5L23 2Z"
+            stroke="url(#lg)"
+            stroke-width="1.4"
+            fill="none"
+          />
+          <rect x="11" y="22" width="16" height="10" rx="2" fill="url(#lg)" />
+          <rect
+            x="27"
+            y="25"
+            width="8"
+            height="7"
+            rx="1.5"
+            fill="url(#lg)"
+            opacity="0.75"
+          />
+          <circle cx="14.5" cy="33" r="2.4" fill="#080e14" />
+          <circle cx="14.5" cy="33" r="1.1" fill="url(#lg)" />
+          <circle cx="31" cy="33" r="2.4" fill="#080e14" />
+          <circle cx="31" cy="33" r="1.1" fill="url(#lg)" />
+          <circle cx="32" cy="14" r="5" fill="url(#lg)" opacity="0.9" />
+          <circle cx="32" cy="14" r="2" fill="#080e14" />
+        </svg>
+        <div class="left-logo-text">
+          <span class="brand gradient-text">Octabell</span>
+          <span class="sub">Sourcing Limited</span>
+        </div>
+      </div>
+
+      <div class="left-headline">
+        <h1>Welcome<br /><span class="gradient-text">back.</span></h1>
+        <p>
+          The construction materials dispatch platform connecting contractors,
+          quarry owners, and drivers across Kenya.
+        </p>
+      </div>
+
+      <div class="left-features">
+        <div class="left-feature">
+          <div class="left-feature-icon"><i data-lucide="truck"></i></div>
+          <div class="left-feature-text">
+            <div class="title">Real-time dispatch</div>
+            <div class="desc">Uber-style driver matching near your quarry</div>
+          </div>
+        </div>
+        <div class="left-feature">
+          <div class="left-feature-icon"><i data-lucide="map-pin"></i></div>
+          <div class="left-feature-text">
+            <div class="title">Live GPS tracking</div>
+            <div class="desc">Watch your delivery move on the map</div>
+          </div>
+        </div>
+        <div class="left-feature">
+          <div class="left-feature-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <div class="left-feature-text">
+            <div class="title">M-Pesa escrow</div>
+            <div class="desc">Funds held safely until delivery confirmed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+      <div class="right-inner">
+        <div class="form-header">
+          <h2>Sign in</h2>
+          <p>Enter your credentials to access your dashboard</p>
+        </div>
+
+        <div id="error-msg" class="error-msg" role="alert"></div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <div class="input-wrap">
+              <i data-lucide="mail"></i>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="wanjiku@example.co.ke"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="form-footer" style="margin-top: 14px">
+          <a href="verify-otp.html">Need to verify your email?</a>
+        </div>
+
+        <div class="divider" style="margin-top: 24px">or</div>
+
+        <div class="form-footer">
+          Don't have an account? <a href="register.html">Create one</a>
+        </div>
+      </div>
+      <!-- /.right-inner -->
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

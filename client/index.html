@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="mapbox-token" content="" />
+    <title>CYMS || Octabell Sourcing Limited</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <!-- Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        background: var(--color-dark);
+      }
+
+      /* mesh bg */
+      .bg-mesh {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 10% 20%,
+            rgba(103, 213, 94, 0.09) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 90% 80%,
+            rgba(1, 179, 247, 0.09) 0%,
+            transparent 60%
+          ),
+          linear-gradient(160deg, #080e14 0%, #0d1821 50%, #080e14 100%);
+      }
+
+      /* grid overlay */
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 48px 48px;
+      }
+
+      /* ── Nav ── */
+      nav {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 56px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        flex-shrink: 0;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .nav-logo svg.logo-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+      .nav-logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .nav-logo-text .brand {
+        font-family: var(--font-realce);
+        font-size: 18px;
+        font-weight: 900;
+      }
+      .nav-logo-text .sub {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        position: relative;
+        z-index: 5;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 24px;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(103, 213, 94, 0.07);
+        border: 1px solid rgba(103, 213, 94, 0.18);
+        border-radius: 999px;
+        padding: 6px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-primary);
+        margin-bottom: 28px;
+        letter-spacing: 0.3px;
+      }
+
+      .hero-badge .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--color-primary);
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.75);
+        }
+      }
+
+      .hero-title {
+        font-family: var(--font-realce);
+        font-size: clamp(38px, 6vw, 76px);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+        max-width: 860px;
+      }
+
+      .hero-sub {
+        font-size: clamp(14px, 1.8vw, 17px);
+        color: var(--color-text-muted);
+        max-width: 520px;
+        line-height: 1.75;
+        margin-bottom: 36px;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 52px;
+      }
+
+      .hero-cta .btn {
+        padding: 13px 30px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      /* ── Feature pills ── */
+      .feature-pills {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12px;
+        color: var(--color-text-muted);
+        transition: all var(--transition-fast);
+      }
+
+      .pill:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--color-text);
+      }
+
+      .pill i {
+        width: 14px;
+        height: 14px;
+      }
+
+      @media (max-width: 640px) {
+        html,
+        body {
+          overflow: auto;
+        }
+        nav {
+          padding: 16px 20px;
+        }
+        .nav-actions .btn-ghost {
+          display: none;
+        }
+        .hero-cta .btn {
+          width: 100%;
+          max-width: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-mesh"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Nav -->
+    <nav>
+      <div class="nav-logo">
+        <svg
+          class="logo-icon"
+          viewBox="0 0 38 38"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient
+              id="lg0"
+              x1="0"
+              y1="0"
+              x2="38"
+              y2="38"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#67D55E" />
+              <stop offset="100%" stop-color="#01B3F7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M19 2L35 10.5V27.5L19 36L3 27.5V10.5L19 2Z"
+            fill="url(#lg0)"
+            opacity="0.1"
+          />
+          <path
+            d="M19 2L35 10.5V27.5L19 36L3 27.5V10.5L19 2Z"
+            stroke="url(#lg0)"
+            stroke-width="1.4"
+            fill="none"
+          />
+          <rect x="9" y="18" width="14" height="9" rx="2" fill="url(#lg0)" />
+          <rect
+            x="23"
+            y="21"
+            width="7"
+            height="6"
+            rx="1.5"
+            fill="url(#lg0)"
+            opacity="0.75"
+          />
+          <circle cx="12.5" cy="28" r="2.2" fill="#080e14" />
+          <circle cx="12.5" cy="28" r="1" fill="url(#lg0)" />
+          <circle cx="26.5" cy="28" r="2.2" fill="#080e14" />
+          <circle cx="26.5" cy="28" r="1" fill="url(#lg0)" />
+          <circle cx="27" cy="12" r="4" fill="url(#lg0)" opacity="0.9" />
+          <circle cx="27" cy="12" r="1.5" fill="#080e14" />
+        </svg>
+        <div class="nav-logo-text">
+          <span class="brand gradient-text">Octabell</span>
+          <span class="sub">Sourcing Limited</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Sign In</a>
+        <a href="register.html" class="btn btn-primary">Join Octabell</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Live Dispatch Platform
+      </div>
+
+      <h1 class="hero-title">
+        Construction Materials,<br />
+        <span class="gradient-text">Delivered On Demand</span>
+      </h1>
+
+      <p class="hero-sub">
+        Connect contractors, quarry owners, and drivers in real-time. Order
+        sand, ballast, and hardcore with live GPS tracking and secure M-Pesa
+        escrow payments.
+      </p>
+
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn-primary">Join Octabell</a>
+        <a href="login.html" class="btn btn-secondary">Sign In</a>
+      </div>
+
+      <div class="feature-pills">
+        <div class="pill"><i data-lucide="truck"></i> Real-time dispatch</div>
+        <div class="pill"><i data-lucide="map-pin"></i> Live GPS tracking</div>
+        <div class="pill"><i data-lucide="credit-card"></i> M-Pesa escrow</div>
+        <div class="pill">
+          <i data-lucide="layers"></i> Sand · Ballast · Hardcore
+        </div>
+        <div class="pill">
+          <i data-lucide="shield-check"></i> Secure &amp; trusted
+        </div>
+      </div>
+    </section>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

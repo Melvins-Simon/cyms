@@ -1,0 +1,76 @@
+:root {
+  /* Fonts */
+  --font-realce: "Realce", sans-serif;
+  --font-inter: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Brand */
+  --color-primary: #67d55e;
+  --color-secondary: #01b3f7;
+  --color-primary-dark: #4ab843;
+  --color-secondary-dark: #0090cc;
+
+  /* Gradient */
+  --gradient-brand: linear-gradient(135deg, #67d55e, #01b3f7);
+  --gradient-brand-text: linear-gradient(135deg, #67d55e 0%, #01b3f7 100%);
+
+  /* Dark backgrounds */
+  --color-dark: #080e14;
+  --color-dark-mid: #0d1821;
+  --color-dark-deep: #111c27;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-2: rgba(255, 255, 255, 0.07);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-2: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --color-text: #f0f4f8;
+  --color-text-muted: #8a9bb0;
+  --color-text-dim: #4a5a6a;
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  /* Typography */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+  --text-5xl: 48px;
+  --text-6xl: 60px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-glow-green: 0 0 24px rgba(103, 213, 94, 0.25);
+  --shadow-glow-blue: 0 0 24px rgba(1, 179, 247, 0.25);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+}

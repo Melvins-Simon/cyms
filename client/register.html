@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account || CYMS</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        margin: 0;
+      }
+
+      /* ─── Left panel 50% ─── */
+      .left-panel {
+        width: 50%;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 56px;
+        background:
+          radial-gradient(
+            ellipse 80% 70% at 20% 30%,
+            rgba(1, 179, 247, 0.09) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 60% at 80% 80%,
+            rgba(103, 213, 94, 0.09) 0%,
+            transparent 60%
+          ),
+          linear-gradient(160deg, #080e14 0%, #0d1821 100%);
+        border-right: 1px solid var(--color-border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 44px 44px;
+      }
+
+      .left-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 44px;
+        position: relative;
+        z-index: 1;
+      }
+      .left-logo svg {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+      }
+      .left-logo-text .brand {
+        font-family: var(--font-realce);
+        font-size: 19px;
+        font-weight: 900;
+        display: block;
+      }
+      .left-logo-text .sub {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+
+      .left-headline {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 36px;
+      }
+      .left-headline h1 {
+        font-family: var(--font-realce);
+        font-size: clamp(28px, 3vw, 46px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin-bottom: 12px;
+      }
+      .left-headline p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+        max-width: 340px;
+      }
+
+      .role-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: relative;
+        z-index: 1;
+      }
+      .role-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        padding: 11px 14px;
+      }
+      .role-card-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        background: rgba(1, 179, 247, 0.07);
+        border: 1px solid rgba(1, 179, 247, 0.14);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-secondary);
+      }
+      .role-card-icon i {
+        width: 15px;
+        height: 15px;
+      }
+      .role-card-text .title {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 1px;
+      }
+      .role-card-text .desc {
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      /* ─── Right panel 50% ─── */
+      .right-panel {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 32px;
+        overflow-y: auto;
+      }
+
+      .right-inner {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      /* Step indicator */
+      .steps {
+        display: flex;
+        align-items: center;
+        margin-bottom: 32px;
+      }
+      .step-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-dim);
+        transition: color var(--transition-fast);
+        white-space: nowrap;
+      }
+      .step-item.active {
+        color: var(--color-primary);
+      }
+      .step-item.done {
+        color: var(--color-text-muted);
+      }
+      .step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1.5px solid var(--color-border-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        transition: all var(--transition-fast);
+        flex-shrink: 0;
+      }
+      .step-item.active .step-num {
+        background: rgba(103, 213, 94, 0.12);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+      .step-item.done .step-num {
+        background: rgba(103, 213, 94, 0.08);
+        border-color: rgba(103, 213, 94, 0.25);
+        color: var(--color-primary);
+      }
+      .step-connector {
+        flex: 1;
+        height: 1px;
+        background: var(--color-border);
+        margin: 0 6px;
+      }
+
+      /* Form steps */
+      .form-step {
+        display: none;
+      }
+      .form-step.active {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .step-header {
+        margin-bottom: 4px;
+      }
+      .step-header h2 {
+        font-family: var(--font-realce);
+        font-size: 26px;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+      .step-header p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+      }
+
+      /* Role selector grid */
+      .role-selector {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .role-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 10px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1.5px solid var(--color-border);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        text-align: center;
+      }
+      .role-option:hover {
+        border-color: var(--color-border-2);
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .role-option.selected {
+        border-color: var(--color-primary);
+        background: rgba(103, 213, 94, 0.05);
+      }
+      .role-option input {
+        display: none;
+      }
+      .role-option-icon {
+        width: 38px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-muted);
+        transition: all var(--transition-fast);
+      }
+      .role-option.selected .role-option-icon {
+        background: rgba(103, 213, 94, 0.1);
+        color: var(--color-primary);
+      }
+      .role-option-icon i {
+        width: 17px;
+        height: 17px;
+      }
+      .role-option-label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .role-option-desc {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        line-height: 1.4;
+      }
+
+      /* Buttons */
+      .btn-full {
+        width: 100%;
+        padding: 13px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+      .btn-row {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-row .btn {
+        flex: 1;
+        padding: 13px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      /* Input with icon */
+      .input-wrap {
+        position: relative;
+      }
+      .input-wrap i {
+        position: absolute;
+        left: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 15px;
+        color: var(--color-text-dim);
+        pointer-events: none;
+      }
+      .input-wrap .form-input {
+        padding-left: 38px;
+      }
+
+      /* Error */
+      .error-msg {
+        background: rgba(239, 68, 68, 0.07);
+        border: 1px solid rgba(239, 68, 68, 0.22);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 13px;
+        color: var(--color-error);
+        display: none;
+      }
+      .error-msg.visible {
+        display: block;
+      }
+
+      .form-footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--color-text-muted);
+        margin-top: 18px;
+      }
+      .form-footer a {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        html,
+        body {
+          overflow: auto;
+        }
+        body {
+          flex-direction: column;
+        }
+        .left-panel {
+          width: 100%;
+          padding: 28px 20px;
+          border-right: none;
+          border-bottom: 1px solid var(--color-border);
+        }
+        .right-panel {
+          width: 100%;
+          padding: 28px 20px;
+        }
+        .role-cards {
+          display: none;
+        }
+        .left-headline p {
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── Left panel ─── -->
+    <div class="left-panel">
+      <div class="bg-grid"></div>
+
+      <!-- Logo -->
+      <div class="left-logo">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient
+              id="lg"
+              x1="0"
+              y1="0"
+              x2="44"
+              y2="44"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#67D55E" />
+              <stop offset="100%" stop-color="#01B3F7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M22 2L40 12V32L22 42L4 32V12L22 2Z"
+            fill="url(#lg)"
+            opacity="0.1"
+          />
+          <path
+            d="M22 2L40 12V32L22 42L4 32V12L22 2Z"
+            stroke="url(#lg)"
+            stroke-width="1.4"
+            fill="none"
+          />
+          <rect x="10" y="21" width="15" height="10" rx="2" fill="url(#lg)" />
+          <rect
+            x="25"
+            y="24"
+            width="8"
+            height="7"
+            rx="1.5"
+            fill="url(#lg)"
+            opacity="0.75"
+          />
+          <circle cx="13.5" cy="32" r="2.3" fill="#080e14" />
+          <circle cx="13.5" cy="32" r="1" fill="url(#lg)" />
+          <circle cx="29.5" cy="32" r="2.3" fill="#080e14" />
+          <circle cx="29.5" cy="32" r="1" fill="url(#lg)" />
+          <circle cx="30" cy="13" r="4.5" fill="url(#lg)" opacity="0.9" />
+          <circle cx="30" cy="13" r="1.8" fill="#080e14" />
+        </svg>
+        <div class="left-logo-text">
+          <span class="brand gradient-text">Octabell</span>
+          <span class="sub">Sourcing Limited</span>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <div class="left-headline">
+        <h1>Join the<br /><span class="gradient-text">platform.</span></h1>
+        <p>
+          Create your account and start connecting with contractors, quarry
+          owners, and drivers across Kenya.
+        </p>
+      </div>
+
+      <!-- Role preview cards -->
+      <div class="role-cards">
+        <div class="role-card">
+          <div class="role-card-icon"><i data-lucide="hard-hat"></i></div>
+          <div class="role-card-text">
+            <div class="title">Contractor</div>
+            <div class="desc">Order materials, track deliveries</div>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-card-icon"><i data-lucide="mountain"></i></div>
+          <div class="role-card-text">
+            <div class="title">Quarry Owner</div>
+            <div class="desc">List materials, manage inventory</div>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-card-icon"><i data-lucide="truck"></i></div>
+          <div class="role-card-text">
+            <div class="title">Driver</div>
+            <div class="desc">Accept jobs, earn on delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Right panel ─── -->
+    <div class="right-panel">
+      <div class="right-inner">
+        <!-- Step indicator -->
+        <div class="steps">
+          <div class="step-item active" id="step-ind-1">
+            <div class="step-num">1</div>
+            <span>Role</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item" id="step-ind-2">
+            <div class="step-num">2</div>
+            <span>Details</span>
+          </div>
+          <div class="step-connector"></div>
+          <div class="step-item" id="step-ind-3">
+            <div class="step-num">3</div>
+            <span>Security</span>
+          </div>
+        </div>
+
+        <div id="error-msg" class="error-msg" role="alert"></div>
+
+        <!-- Step 1: Role -->
+        <div class="form-step active" id="step-1">
+          <div class="step-header">
+            <h2>Choose your role</h2>
+            <p>How will you use Octabell CYMS?</p>
+          </div>
+
+          <div class="role-selector">
+            <label class="role-option" id="role-contractor">
+              <input type="radio" name="role" value="Contractor" />
+              <div class="role-option-icon"><i data-lucide="hard-hat"></i></div>
+              <div class="role-option-label">Contractor</div>
+              <div class="role-option-desc">Order &amp; track materials</div>
+            </label>
+            <label class="role-option" id="role-quarry">
+              <input type="radio" name="role" value="Quarry_Owner" />
+              <div class="role-option-icon"><i data-lucide="mountain"></i></div>
+              <div class="role-option-label">Quarry Owner</div>
+              <div class="role-option-desc">Sell &amp; manage inventory</div>
+            </label>
+            <label class="role-option" id="role-driver">
+              <input type="radio" name="role" value="Driver" />
+              <div class="role-option-icon"><i data-lucide="truck"></i></div>
+              <div class="role-option-label">Driver</div>
+              <div class="role-option-desc">Deliver &amp; earn</div>
+            </label>
+            <label class="role-option" id="role-admin">
+              <input type="radio" name="role" value="Admin" />
+              <div class="role-option-icon"><i data-lucide="shield"></i></div>
+              <div class="role-option-label">Admin</div>
+              <div class="role-option-desc">Manage platform</div>
+            </label>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="step1-next" disabled>
+            Continue
+          </button>
+        </div>
+
+        <!-- Step 2: Details -->
+        <div class="form-step" id="step-2">
+          <div class="step-header">
+            <h2>Your details</h2>
+            <p>Tell us a bit about yourself</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="name">Full name</label>
+            <div class="input-wrap">
+              <i data-lucide="user"></i>
+              <input
+                class="form-input"
+                type="text"
+                id="name"
+                placeholder="Wanjiku Kamau"
+                autocomplete="name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email address</label>
+            <div class="input-wrap">
+              <i data-lucide="mail"></i>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                placeholder="wanjiku@example.co.ke"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone number</label>
+            <div class="input-wrap">
+              <i data-lucide="phone"></i>
+              <input
+                class="form-input"
+                type="tel"
+                id="phone"
+                placeholder="+254700000000"
+                autocomplete="tel"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="step2-back">Back</button>
+            <button class="btn btn-primary" id="step2-next">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Password -->
+        <div class="form-step" id="step-3">
+          <div class="step-header">
+            <h2>Set a password</h2>
+            <p>Minimum 8 characters</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="password"
+                placeholder="Min. 8 characters"
+                autocomplete="new-password"
+                required
+                minlength="8"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password2">Confirm password</label>
+            <div class="input-wrap">
+              <i data-lucide="lock-keyhole"></i>
+              <input
+                class="form-input"
+                type="password"
+                id="password2"
+                placeholder="Repeat password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="step3-back">Back</button>
+            <button class="btn btn-primary" id="step3-submit">
+              Create Account
+            </button>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+      <!-- /.right-inner -->
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="js/register.js"></script>
+  </body>
+</html>

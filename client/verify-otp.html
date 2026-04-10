@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Email || CYMS</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+      }
+
+      /* ── Left panel — 50% ── */
+      .left-panel {
+        width: 50%;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 64px;
+        background:
+          radial-gradient(
+            ellipse 80% 70% at 30% 40%,
+            rgba(103, 213, 94, 0.09) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 60% at 70% 70%,
+            rgba(1, 179, 247, 0.07) 0%,
+            transparent 60%
+          ),
+          linear-gradient(160deg, #080e14 0%, #0d1821 100%);
+        border-right: 1px solid var(--color-border);
+        position: relative;
+        overflow: hidden;
+      }
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 44px 44px;
+      }
+      .left-logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 52px;
+        position: relative;
+        z-index: 1;
+      }
+      .left-logo svg {
+        width: 46px;
+        height: 46px;
+      }
+      .left-logo-text .brand {
+        font-family: var(--font-realce);
+        font-size: 20px;
+        font-weight: 900;
+        display: block;
+      }
+      .left-logo-text .sub {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+      .left-content {
+        position: relative;
+        z-index: 1;
+      }
+      .left-content h1 {
+        font-family: var(--font-realce);
+        font-size: clamp(30px, 3.5vw, 50px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin-bottom: 14px;
+      }
+      .left-content p {
+        font-size: 14px;
+        color: var(--color-text-muted);
+        line-height: 1.75;
+        max-width: 360px;
+        margin-bottom: 36px;
+      }
+
+      .email-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(1, 179, 247, 0.07);
+        border: 1px solid rgba(1, 179, 247, 0.18);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: var(--color-secondary);
+        position: relative;
+        z-index: 1;
+      }
+      .email-badge i {
+        width: 16px;
+        height: 16px;
+      }
+
+      .steps-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+        margin-top: 40px;
+      }
+      .step-v {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 13px;
+        color: var(--color-text-muted);
+      }
+      .step-v-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .step-v.done .step-v-num {
+        background: rgba(103, 213, 94, 0.12);
+        border: 1px solid rgba(103, 213, 94, 0.25);
+        color: var(--color-primary);
+      }
+      .step-v.active .step-v-num {
+        background: rgba(1, 179, 247, 0.12);
+        border: 1px solid rgba(1, 179, 247, 0.25);
+        color: var(--color-secondary);
+      }
+      .step-v.active {
+        color: var(--color-text);
+      }
+
+      /* ── Right panel — 50% ── */
+      .right-panel {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 48px 32px;
+      }
+
+      .right-inner {
+        width: 100%;
+        max-width: 360px;
+      }
+
+      .form-header {
+        margin-bottom: 36px;
+      }
+      .form-header h2 {
+        font-family: var(--font-realce);
+        font-size: 32px;
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+      .form-header p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        line-height: 1.65;
+      }
+      .form-header .email-hint {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      /* OTP inputs */
+      .otp-group {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 8px 0 24px;
+      }
+      .otp-input {
+        width: 54px;
+        height: 62px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1.5px solid var(--color-border-2);
+        border-radius: 12px;
+        color: var(--color-text);
+        font-family: var(--font-realce);
+        font-size: 26px;
+        font-weight: 900;
+        text-align: center;
+        outline: none;
+        transition: all var(--transition-fast);
+        caret-color: var(--color-primary);
+      }
+      .otp-input:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(103, 213, 94, 0.1);
+        background: rgba(103, 213, 94, 0.03);
+      }
+      .otp-input.filled {
+        border-color: rgba(103, 213, 94, 0.35);
+        background: rgba(103, 213, 94, 0.04);
+      }
+      .otp-input.error {
+        border-color: var(--color-error);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+        animation: shake 0.3s ease;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-4px);
+        }
+        75% {
+          transform: translateX(4px);
+        }
+      }
+
+      .btn-verify {
+        width: 100%;
+        padding: 13px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .countdown-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      .countdown-text {
+        color: var(--color-text-muted);
+      }
+      .countdown-timer {
+        font-weight: 700;
+        color: var(--color-primary);
+        font-variant-numeric: tabular-nums;
+      }
+      .countdown-timer.expiring {
+        color: var(--color-error);
+      }
+
+      .resend-btn {
+        background: none;
+        border: none;
+        color: var(--color-primary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        font-family: var(--font-inter);
+        transition: opacity var(--transition-fast);
+      }
+      .resend-btn:hover {
+        opacity: 0.8;
+      }
+      .resend-btn:disabled {
+        color: var(--color-text-dim);
+        cursor: not-allowed;
+      }
+
+      .error-msg {
+        background: rgba(239, 68, 68, 0.07);
+        border: 1px solid rgba(239, 68, 68, 0.22);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 13px;
+        color: var(--color-error);
+        display: none;
+        margin-bottom: 16px;
+      }
+      .error-msg.visible {
+        display: block;
+      }
+      .success-msg {
+        background: rgba(103, 213, 94, 0.07);
+        border: 1px solid rgba(103, 213, 94, 0.22);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        font-size: 13px;
+        color: var(--color-primary);
+        display: none;
+        margin-bottom: 16px;
+      }
+      .success-msg.visible {
+        display: block;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--color-text-muted);
+      }
+      .back-link a {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        html,
+        body {
+          overflow: auto;
+        }
+        body {
+          flex-direction: column;
+        }
+        .left-panel,
+        .right-panel {
+          width: 100%;
+          padding: 32px 20px;
+        }
+        .left-panel {
+          border-right: none;
+          border-bottom: 1px solid var(--color-border);
+        }
+        .steps-visual {
+          display: none;
+        }
+        .left-content p {
+          margin-bottom: 0;
+        }
+        .otp-input {
+          width: 44px;
+          height: 52px;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Left panel -->
+    <div class="left-panel">
+      <div class="bg-grid"></div>
+      <div class="left-logo">
+        <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient
+              id="lg"
+              x1="0"
+              y1="0"
+              x2="46"
+              y2="46"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stop-color="#67D55E" />
+              <stop offset="100%" stop-color="#01B3F7" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M23 2L42 12.5V33.5L23 44L4 33.5V12.5L23 2Z"
+            fill="url(#lg)"
+            opacity="0.1"
+          />
+          <path
+            d="M23 2L42 12.5V33.5L23 44L4 33.5V12.5L23 2Z"
+            stroke="url(#lg)"
+            stroke-width="1.4"
+            fill="none"
+          />
+          <rect x="11" y="22" width="16" height="10" rx="2" fill="url(#lg)" />
+          <rect
+            x="27"
+            y="25"
+            width="8"
+            height="7"
+            rx="1.5"
+            fill="url(#lg)"
+            opacity="0.75"
+          />
+          <circle cx="14.5" cy="33" r="2.4" fill="#080e14" />
+          <circle cx="14.5" cy="33" r="1.1" fill="url(#lg)" />
+          <circle cx="31" cy="33" r="2.4" fill="#080e14" />
+          <circle cx="31" cy="33" r="1.1" fill="url(#lg)" />
+          <circle cx="32" cy="14" r="5" fill="url(#lg)" opacity="0.9" />
+          <circle cx="32" cy="14" r="2" fill="#080e14" />
+        </svg>
+        <div class="left-logo-text">
+          <span class="brand gradient-text">Octabell</span>
+          <span class="sub">Sourcing Limited</span>
+        </div>
+      </div>
+      <div class="left-content">
+        <h1>Check your<br /><span class="gradient-text">inbox.</span></h1>
+        <p>
+          We sent a 6-digit verification code to your email. Enter it to
+          activate your account.
+        </p>
+        <div class="email-badge">
+          <i data-lucide="mail"></i>
+          <span id="email-display">your email</span>
+        </div>
+      </div>
+      <div class="steps-visual">
+        <div class="step-v done">
+          <div class="step-v-num">
+            <i data-lucide="check" style="width: 13px; height: 13px"></i>
+          </div>
+          Account created
+        </div>
+        <div class="step-v active">
+          <div class="step-v-num">2</div>
+          Verify email
+        </div>
+        <div class="step-v">
+          <div
+            class="step-v-num"
+            style="
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid var(--color-border);
+              color: var(--color-text-dim);
+            "
+          >
+            3
+          </div>
+          Access dashboard
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+      <div class="right-inner">
+        <div class="form-header">
+          <h2>Verify your email</h2>
+          <p>
+            Enter the 6-digit code sent to<br /><span
+              class="email-hint"
+              id="email-hint"
+              >your email address</span
+            >
+          </p>
+        </div>
+
+        <div id="error-msg" class="error-msg" role="alert"></div>
+        <div id="success-msg" class="success-msg" role="status"></div>
+
+        <div class="otp-group" id="otp-group">
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            autocomplete="one-time-code"
+            aria-label="Digit 1"
+          />
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            aria-label="Digit 2"
+          />
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            aria-label="Digit 3"
+          />
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            aria-label="Digit 4"
+          />
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            aria-label="Digit 5"
+          />
+          <input
+            class="otp-input"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            pattern="[0-9]"
+            aria-label="Digit 6"
+          />
+        </div>
+
+        <button class="btn btn-primary btn-verify" id="verify-btn" disabled>
+          Verify Email
+        </button>
+
+        <div class="countdown-row">
+          <span class="countdown-text"
+            >Expires in
+            <span class="countdown-timer" id="countdown">10:00</span></span
+          >
+          <button class="resend-btn" id="resend-btn" disabled>
+            Resend code
+          </button>
+        </div>
+
+        <div class="back-link"><a href="login.html">Back to Sign In</a></div>
+      </div>
+      <!-- /.right-inner -->
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="js/otp.js"></script>
+  </body>
+</html>
